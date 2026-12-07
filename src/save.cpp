@@ -1,4 +1,4 @@
-#include "../include/global.hpp"
+#include "global.hpp"
 #include <fstream>
 #include <cstdlib>
 
