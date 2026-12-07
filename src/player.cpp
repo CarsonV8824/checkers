@@ -4,7 +4,7 @@
 #include <iostream>
 #include <map>
 #include <queue>
-#include "../include/global.hpp"
+#include "global.hpp"
 
 namespace player
 {
