@@ -1,4 +1,26 @@
-"""Python script that compiles all cpp files so you don't have to manually type out code. Have to CD into directory you want though"""
+"""
+MIT License
+
+Copyright (c) 2026 CarsonV
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+"""
 
 import subprocess
 from pathlib import Path
@@ -39,8 +61,6 @@ def main() -> NoReturn:
                 for file in delete_files_path.iterdir():
                     if file.name.endswith(".out"):
                         os.remove(file)
-                    if file.name.endswith(".gch"):
-                        os.remove(file)
             case "windows":
                 for file in delete_files_path.iterdir():
                     if file.name.endswith(".exe"):
@@ -74,13 +94,14 @@ def main() -> NoReturn:
         else " "
     )
     command = (
-        config_data["compiler"]
-        + wall_text
-        + " -g -O0 "
-        + file_names
-        + f" -std={config_data["version"]}"
-        + output_file_name
-        + libary_text
+        f'{config_data["compiler"]}'
+        f"{wall_text}"
+        f" -g -O0"
+        f" -I include"
+        f" {file_names}"
+        f' -std={config_data["version"]}'
+        f" {output_file_name}"
+        f" {libary_text}"
     )
 
     print(command)
@@ -96,23 +117,26 @@ def main() -> NoReturn:
 
     print("\n------------------------------------\n")
 
-    if output_file_name != "":
-        run = subprocess.run(f"./{config_data.get("out")}")
-    else:
-        match current_os:
-            case "linux":
-                run = subprocess.run(f"./a.out")
+    try:
+        if output_file_name != "":
+            run = subprocess.run(f"./{config_data.get("out")}")
+        else:
+            match current_os:
+                case "linux":
+                    run = subprocess.run(f"./a.out")
 
-            case "windows":
-                run = subprocess.run(f"./a.exe")
+                case "windows":
+                    run = subprocess.run(f"./a.exe")
 
-            case "darwin":
-                run = subprocess.run(f"./a.app")
+                case "darwin":
+                    run = subprocess.run(f"./a.app")
 
-            case _:
-                raise RuntimeError(
-                    "Error determining your operating system when making executable"
-                )
+                case _:
+                    raise RuntimeError(
+                        "Error determining your operating system when making executable"
+                    )
+    except OSError as e:
+        raise e
 
     print(f"Runtime errors: {run.stderr if run.stderr else "None"}")
     print(f"Runtime Sucess: {not bool(run.returncode)}")
