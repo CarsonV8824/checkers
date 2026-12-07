@@ -1,10 +1,10 @@
 #include "raylib.h"
 #include <set>
 #include <iostream>
-#include "../include/global.hpp"
-#include "../include/player.hpp"
-#include "../include/enemy.hpp"
-#include "../include/save.hpp"
+#include "global.hpp"
+#include "player.hpp"
+#include "enemy.hpp"
+#include "save.hpp"
 #include <vector>
 #include <cstdlib>
 
